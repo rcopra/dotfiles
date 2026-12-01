@@ -5,8 +5,11 @@ macOS dotfiles managed with [chezmoi](https://chezmoi.io). Apple Silicon Macs on
 ## Import dotfiles
 
 ```bash
-sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply git@github.com:rcopra/dotfiles.git
+sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply --branch main https://github.com/rcopra/dotfiles.git
 ```
+
+HTTPS works before SSH keys exist. Once they do, switch the remote for pushing:
+`chezmoi git -- remote set-url origin git@github.com:rcopra/dotfiles.git`.
 
 After setup:
 
@@ -14,10 +17,14 @@ After setup:
 exec zsh                    # Reload shell
 ```
 
-Neovim is intentionally managed outside this repo (separate kickstart clone).
+Neovim is managed outside this repo: the install script clones
+[rcopra/kickstart.nvim](https://github.com/rcopra/kickstart.nvim) to `~/.config/nvim`
+and installs its dependencies. Plugins, parsers and Mason tools install on the
+first `nvim` launch.
 
-Terminal workflow: Ghostty + Herdr. Run `tms` to pick a project. tmux stays
-installed as a fallback; see the [tmux shortcuts](docs/tmux-cheatsheet.md).
+Terminal workflow: Rex, with Ghostty configured as a fallback. Run `tms` (or
+Ctrl+f) to pick a project; each gets its own Rex session. Rex and Ghostty are
+installed manually.
 
 ## Cheat Sheet
 

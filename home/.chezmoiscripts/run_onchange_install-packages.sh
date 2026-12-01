@@ -10,10 +10,8 @@ fi
 
 echo "==> Installing packages for macOS"
 
-# ==============================================================================
-# macOS Installation (Homebrew)
-# ==============================================================================
-
+# Homebrew's installer also installs the Xcode Command Line Tools, which
+# provide the make/cc/unzip that Neovim plugin builds and Mason rely on.
 if ! command -v brew &>/dev/null; then
     echo "==> Installing Homebrew..."
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -23,7 +21,8 @@ fi
 echo "==> Installing CLI tools..."
 brew install \
     git \
-    tmux \
+    git-delta \
+    gh \
     fzf \
     eza \
     zoxide \
@@ -42,12 +41,30 @@ brew install \
     forgit \
     powerlevel10k
 
-echo "==> Installing language runtimes..."
-# node@24: JS/TS runtime, keg-only LTS (PATH-wired in dot_zshrc); uv: python
-brew install node@24 uv
-# Clojure CLI (official clojure/tools tap; core's `clojure` conflicts with it) and
-# Leiningen for CIDER jack-in; clojure-lsp for Doom's (clojure +lsp) as the
-# native build from its own tap (core's runs the jar on a JVM, ~1 GB each)
+echo "==> Installing Neovim and kickstart.nvim dependencies..."
+# tree-sitter-cli: nvim-treesitter (main branch) compiles parsers with it
+# node@24: Mason's npm tools (pyright, tsc, eslint, prettier, sql-formatter);
+#   keg-only LTS, PATH-wired in dot_zshrc
+# go: Mason builds gopls, goimports and delve with it
+# uv: Python tooling (Mason builds ruff's venv with the CLT's python3)
+# ripgrep/fd (above) back Telescope's search
+brew install neovim tree-sitter-cli node@24 go uv
+
+# The config lives in its own repo, not chezmoi. Clone over HTTPS (works before
+# SSH keys exist) and push over SSH. Plugins and Mason tools install on first launch.
+if [[ ! -d "$HOME/.config/nvim" ]]; then
+    echo "==> Cloning kickstart.nvim config..."
+    git clone https://github.com/rcopra/kickstart.nvim.git "$HOME/.config/nvim"
+    git -C "$HOME/.config/nvim" remote set-url --push origin git@github.com:rcopra/kickstart.nvim.git
+fi
+
+echo "==> Installing Clojure toolchain..."
+# The Clojure CLI needs a java on PATH (only Leiningen pulls in its own JDK).
+# Skip if one is already installed, e.g. a version the team pins.
+/usr/libexec/java_home &>/dev/null || brew install --cask temurin
+# Clojure CLI (official clojure/tools tap; core's `clojure` conflicts with it),
+# Leiningen for lein projects, and clojure-lsp as the native build from its own
+# tap (core's runs the jar on a JVM). Homebrew 7 requires trusting third-party taps.
 brew tap clojure/tools
 brew trust --formula clojure/tools/clojure
 brew tap clojure-lsp/brew
@@ -57,10 +74,7 @@ brew install clojure/tools/clojure leiningen clojure-lsp/brew/clojure-lsp-native
 mkdir -p "$HOME/.lein"
 
 echo "==> Installing applications..."
-# NOTE: Ghostty is installed manually (direct .app), not via brew
-# NOTE: Herdr (terminal multiplexer) is installed by
-# run_onchange_after_install-herdr.sh — it ships its own updater and installs to
-# ~/.local/bin, which precedes Homebrew on PATH. tmux stays installed as a fallback.
+# NOTE: Rex and Ghostty are installed manually (direct .app), not via brew
 # OmniWM (tiling WM) from its author's tap
 brew install --cask barutsrb/tap/omniwm
 # Karabiner: caps->Hyper-3 + option-lazy, built-in keyboard only — must ignore
@@ -68,21 +82,6 @@ brew install --cask barutsrb/tap/omniwm
 brew install --cask karabiner-elements
 # Hammerspoon: hyper app launchers + OmniWM workspace move-follow (~/.hammerspoon)
 brew install --cask hammerspoon
-# Emacs for Doom (~/.config/doom); Homebrew 7 requires trusting third-party taps
-brew tap d12frosted/emacs-plus
-brew trust d12frosted/emacs-plus
-brew install --cask emacs-plus-app
-
-# Doom core is a plain clone (not chezmoi-managed); its modules are a submodule
-if [[ ! -d "$HOME/.config/emacs" ]]; then
-    echo "==> Installing Doom Emacs..."
-    git clone --depth 1 --recurse-submodules --shallow-submodules \
-        https://github.com/doomemacs/doomemacs "$HOME/.config/emacs"
-    echo "==> After chezmoi applies ~/.config/doom, run: ~/.config/emacs/bin/doom install --no-config --no-env"
-    # GUI Emacs doesn't inherit the shell PATH. Doom's envvar file fixes that; deny
-    # secret-looking vars so they aren't copied into it (doom sync keeps the rules).
-    echo "==> Then: doom env -d KEY -d TOKEN -d SECRET -d PASSWORD -d MCP_URL ~/.config/emacs/.local/etc/init.d/05-doom-env.load.el && doom sync"
-fi
 
 echo "==> Installing fonts..."
 brew install --cask font-meslo-lg-nerd-font
