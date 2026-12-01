@@ -333,11 +333,6 @@ bundleId = "md.obsidian"
 id = "964A6CAD-6BD6-4CF9-AA8D-000F7E443567"
 
 [[appRules]]
-assignToWorkspace = "2"
-bundleId = "org.gnu.Emacs"
-id = "95C9C9D4-5817-4C94-8194-5347BDF7A456"
-
-[[appRules]]
 assignToWorkspace = "3"
 bundleId = "com.superlogical.rex"
 id = "0F99FCB8-5312-47ED-A8F3-C5B136ACDD1E"

@@ -17,13 +17,6 @@ export LC_ALL=en_US.UTF-8
 export EDITOR=nvim
 export HOMEBREW_NO_ANALYTICS=1
 
-# Ruby
-export DISABLE_SPRING=true
-export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
-
-# Python (uv manages versions/venvs/tools — no shell hook needed)
-export PYTHONBREAKPOINT=ipdb.set_trace
-
 # ==============================================================================
 # PATH Configuration
 # ==============================================================================
@@ -31,16 +24,11 @@ typeset -U path PATH
 
 # Homebrew (Apple Silicon)
 export PATH="/opt/homebrew/bin:${PATH}"
-export PATH="/opt/homebrew/opt/postgresql@16/bin:$PATH"
 
 # Local binaries
 export PATH="$HOME/bin:$HOME/.local/bin:$HOME/go/bin:$PATH"
 
 export PATH="${PATH}:/usr/local/sbin"
-
-# Play Date SDK builder
-export PLAYDATE_SDK_PATH="$HOME/Developer/PlaydateSDK"
-export PATH="$PLAYDATE_SDK_PATH/bin:$PATH"
 
 # ==============================================================================
 # History
@@ -71,8 +59,6 @@ setopt auto_menu complete_in_word always_to_end
 # .zshrc.local) are silently treated as literal text without this
 setopt extended_glob
 fpath+=(/opt/homebrew/share/zsh/site-functions)
-# Completions for tools installed outside Homebrew (herdr)
-fpath+=("${XDG_DATA_HOME:-$HOME/.local/share}/zsh/site-functions")
 autoload -Uz compinit
 # Only regenerate completion cache once per day
 if [[ -n ~/.zcompdump(#qN.mh+24) ]]; then
@@ -104,7 +90,7 @@ bindkey '^[[3~'   delete-char        # Fn+Delete
 bindkey '^[[1;5C' forward-word       # Ctrl+Right
 bindkey '^[[1;5D' backward-word      # Ctrl+Left
 bindkey '^[w'     forward-word       # Alt+w = Alt+f; adjacent on Colemak, fat-finger safe
-bindkey -r '^[W'                    # Alt+Shift+w is reserved for Herdr/tmux pane close
+bindkey -r '^[W'                    # Alt+Shift+w: no default action, only Alt+w moves
 
 # ==============================================================================
 # Eval cache
@@ -191,14 +177,10 @@ source /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme
 [[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
 
 # ==============================================================================
-# Herdr Sessionizer
+# Rex Sessionizer
 # ==============================================================================
-# Bind Ctrl+f at the shell prompt for quick project workspace navigation.
-if [[ -n $REX_SESSION ]]; then
-  bindkey -s '^f' '~/bin/rex-sessionizer\n'
-else
-  bindkey -s '^f' '~/bin/herdr-sessionizer\n'
-fi
+# Bind Ctrl+f at the shell prompt for quick project session navigation.
+bindkey -s '^f' '~/bin/rex-sessionizer\n'
 
 # ==============================================================================
 # Aliases & Local Config

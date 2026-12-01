@@ -13,7 +13,7 @@ When proposing keybindings:
   physical position. Explain ergonomic tradeoffs between the two setups.
 - Plan across ZMK, macOS/global shortcuts, Karabiner, the terminal, the
   multiplexer, and the editor. Even an application-specific request (such as a
-  Herdr binding) should fit this overall navigation model.
+  Rex binding) should fit this overall navigation model.
 - Trace the physical key/layer → emitted chord → global interception → terminal
   translation → application action before choosing where a change belongs.
 - Read the relevant configuration when a proposal depends on exact mappings;
@@ -57,11 +57,10 @@ workspaces above those. Prefer consistent directional actions across tools.
 | Scope / intent | Current chord | Handler / meaning |
 | --- | --- | --- |
 | Shell text movement | Ctrl+Left/Right | Zsh backward/forward word |
-| Terminal pane / editor split focus | Cmd+Alt+arrows | Rex's default chord; in a Neovim pane Rex forwards Alt+arrow and smart-splits hands back at an edge (smart-splits-backend-rex). Herdr and tmux keep Alt+arrows |
-| Doom Emacs window / workspace focus | Alt+arrows; Alt+Shift+Left/Right; Alt+1–9 | Normal state only. GUI Emacs, so no multiplexer handoff; leave it with Hyper-3+N/E/U/I |
+| Terminal pane / editor split focus | Cmd+Alt+arrows | Rex's default chord; in a Neovim pane Rex forwards Alt+arrow and smart-splits hands back at an edge (smart-splits-backend-rex) |
 | Terminal tab focus | Ctrl+Tab / Ctrl+Shift+Tab; Alt+Shift+Left/Right | Rex next/previous tab (default, and an added alias); Cmd+1–9 reaches Rex only with Right Cmd because OmniWM takes Left Cmd+digits |
 | Terminal session focus | Alt+Shift+Up/Down; Cmd+K picker | Rex previous/next session (added) and session switcher (default) |
-| Project / session picker | Ctrl+f at shell; Alt+Shift+s in Rex | Project picker (`rex-sessionizer`), floating in Rex; outside Rex, Ctrl+f runs `herdr-sessionizer` |
+| Project / session picker | Ctrl+f at shell; Alt+Shift+s in Rex | Project picker (`rex-sessionizer`), floating in Rex |
 | Terminal pane resize | Drag dividers | Rex has no default resize chord and none is added |
 | Desktop window focus | Hyper-3+N/E/U/I | OmniWM left/down/up/right; Alt+Tab focuses the previous window |
 | Desktop window move | Hyper-3+Shift+N/E/U/I | OmniWM moves in the corresponding direction |
@@ -89,26 +88,15 @@ reach on QWERTY; retain that tradeoff in planning.
   `home/dot_config/omniwm/settings.toml`; also check relevant macOS/app global
   shortcuts when assessing collisions.
 - Terminal and shell: `home/dot_config/rex/init.lua`, `home/dot_zshrc`, and
-  `home/dot_config/ghostty/config` + `home/dot_config/herdr/config.toml`. The
+  `home/dot_config/ghostty/config` (fallback terminal, no multiplexer). The
   current repo workflow is Rex, which adds a few chords on top of its built-in
   shortcuts and overrides none. Its defaults aren't documented; `rex keymap`
   lists only the config file's bindings, and the app's resolved keymap is cached
-  in `~/Library/Caches/com.superlogical.rex/Keymap/`. Ghostty + Herdr and tmux
-  (`home/dot_tmux.conf`) stay installed; check the active multiplexer when
-  diagnosing behavior.
+  in `~/Library/Caches/com.superlogical.rex/Keymap/`.
 - Editor split handoff: `~/.config/nvim/lua/custom/plugins/splits.lua`, managed
-  outside this repo; it uses herdr-splits.nvim inside Herdr and smart-splits.nvim
-  v3 elsewhere, with the tmux and Rex backends. Rex's `init.lua` loads the Rex
-  half of the backend from Neovim's vim.pack directory. Fallback tmux actions are in `docs/tmux-cheatsheet.md`.
-- Doom Emacs (GUI, for Clojure): `home/dot_config/doom/config.el` holds the
-  keymaps. Doom core in `~/.config/emacs` is an unmanaged clone. The config is
-  a thin layer over Doom defaults (modelled on Eric Dallo's) with lsp-mode,
-  treemacs and Doom workspaces. Actions used in both editors (Telescope search,
-  LSP `gr*`, git, splits, the `\` tree toggle) mirror Neovim; when one of those
-  Neovim bindings changes, update the matching Doom key. Clojure-only work
-  (CIDER eval, tests, REPL) lives under Doom's `,` localleader, and structural
-  editing uses evil-cleverparens' default keys, so neither tracks Neovim's
-  Conjure or nvim-paredit maps. See `docs/keybindings.md`.
+  outside this repo; it uses smart-splits.nvim v3 with only the Rex backend
+  (plain split movement outside Rex). Rex's
+  `init.lua` loads the Rex half of the backend from Neovim's vim.pack directory.
 
 When a ZMK binding changes, check whether the workflow table above moves with
 it. When a handler binding changes, check the physical origin in the zmk map
