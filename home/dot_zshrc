@@ -30,6 +30,12 @@ export PATH="$HOME/bin:$HOME/.local/bin:$HOME/go/bin:$PATH"
 
 export PATH="${PATH}:/usr/local/sbin"
 
+# Docker Desktop (per-user install symlinks its CLIs here, not /usr/local/bin)
+[[ -d "$HOME/.docker/bin" ]] && path+=("$HOME/.docker/bin")
+
+# opencode (its installer appends this to ~/.zshrc; tracked here so apply keeps it)
+[[ -d "$HOME/.opencode/bin" ]] && path=("$HOME/.opencode/bin" $path)
+
 # ==============================================================================
 # History
 # ==============================================================================
