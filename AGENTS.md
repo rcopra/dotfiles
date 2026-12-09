@@ -1,16 +1,22 @@
 ## Keybind Planning
 
-I regularly switch between two keyboard setups:
+I regularly switch between these keyboard setups:
 
 - Laptop: built-in keyboard using QWERTY.
 - Docked: Hillside Dactyl50 split keyboard running ZMK with Colemak DH.
+- Docked: Svalboard (QMK, configured in Keybard) with Colemak DH, currently
+  close to the Svalboard default keymap while I learn it.
+
+Keyboard ownership rule: programmable keyboards define their own behaviour in
+firmware, identically on any machine. Karabiner only touches the built-in
+keyboard. Hammerspoon, OmniWM, Rex, Neovim etc. only decide what a chord does.
 
 When proposing keybindings:
 
 - Consider usability on both layouts, including the physical cost of holding
   modifiers and accessing layers.
 - Distinguish bindings chosen for their letter from those chosen for their
-  physical position. Explain ergonomic tradeoffs between the two setups.
+  physical position. Explain ergonomic tradeoffs between the setups.
 - Plan across ZMK, macOS/global shortcuts, Karabiner, the terminal, the
   multiplexer, and the editor. Even an application-specific request (such as a
   Rex binding) should fit this overall navigation model.
@@ -41,7 +47,26 @@ Snapshot of the local ZMK and Karabiner configuration, checked 2026-09-10:
   for the dongle screen).
 - Laptop Caps Lock taps Escape and holds Ctrl+Alt+Cmd through Karabiner.
   Call this three-modifier chord **Hyper-3** here. OmniWM's configured `Hyper`
-  includes Shift as well: Ctrl+Alt+Shift+Cmd.
+  includes Shift as well: Ctrl+Alt+Shift+Cmd. Karabiner rules are limited to
+  the built-in keyboard, and the D50 and Svalboard devices are ignored.
+
+Svalboard snapshot (default `sval` keymap plus the Keybard changes planned on
+2026-12-09: DoubleDown Hyper-3 and the Up umlaut leader. The layout lives on
+the board, not in a repo, so confirm in Keybard):
+
+- Every modifier is a thumb key, one per direction, so any chord needing three
+  held thumb keys is out of reach. Left thumb: Down Shift, Pad Enter/hold
+  NAVNAS, Nail Tab/hold Cmd, Knuckle Ctrl, DoubleDown Hyper-3
+  (`LCAG(KC_NO)`), Up umlaut leader. Right thumb: Down hold NAVNAS, Pad Space,
+  Nail Backspace, Knuckle Alt (left Alt), DoubleDown hold FUNC, Up unused.
+- NAVNAS: digits on finger Center keys with shifted symbols on North (5 and 6
+  on the index side keys: inward plain, outward shifted); arrows on the right
+  fingers' South keys, index/middle/ring/pinky = Left/Up/Down/Right.
+- Umlauts: tap left thumb Up (one-shot layer 3), then A/O/U/S for ä/ö/ü/ß; tap
+  it twice (layer 4) for Ä/Ö/Ü. Keybard macros hold Right Alt and type the hex
+  code, so they need macOS's Unicode Hex Input and Right Option reaching macOS.
+- Default trap: holding right ring East (BOARD_CONFIG) and pressing left index
+  Center types the multi-line status report, Enter included.
 
 ### Current navigation ethos and map
 
@@ -57,19 +82,19 @@ workspaces above those. Prefer consistent directional actions across tools.
 | Scope / intent | Current chord | Handler / meaning |
 | --- | --- | --- |
 | Shell text movement | Ctrl+Left/Right | Zsh backward/forward word |
-| Terminal pane / editor split focus | Cmd+Alt+arrows | Rex's default chord; in a Neovim pane Rex forwards Alt+arrow and smart-splits hands back at an edge (smart-splits-backend-rex) |
-| Terminal tab focus | Ctrl+Tab / Ctrl+Shift+Tab; Alt+Shift+Left/Right | Rex next/previous tab (default, and an added alias); Cmd+1–9 reaches Rex only with Right Cmd because OmniWM takes Left Cmd+digits |
-| Terminal session focus | Alt+Shift+Up/Down; Cmd+K picker | Rex previous/next session (added) and session switcher (default) |
+| Terminal pane / editor split focus | Cmd+Alt+arrows; Alt+N/E/U/I | Rex's default chord; in a Neovim pane Rex forwards Alt+arrow (or Alt+N/E/U/I) and smart-splits hands back at an edge (smart-splits-backend-rex) |
+| Terminal tab focus | Ctrl+Tab / Ctrl+Shift+Tab; Alt+Shift+Left/Right; Alt+Shift+N/I | Rex next/previous tab (default, and an added alias); Cmd+1–9 reaches Rex only with Right Cmd because OmniWM takes Left Cmd+digits |
+| Terminal session focus | Alt+Shift+Up/Down; Alt+Shift+U/E; Cmd+K picker | Rex previous/next session (added) and session switcher (default) |
 | Project / session picker | Ctrl+f at shell; Alt+Shift+s in Rex | Project picker (`rex-sessionizer`), floating in Rex |
 | Terminal pane resize | Drag dividers | Rex has no default resize chord and none is added |
 | Desktop window focus | Hyper-3+N/E/U/I | OmniWM left/down/up/right; Alt+Tab focuses the previous window |
-| Desktop window move | Hyper-3+Shift+N/E/U/I | OmniWM moves in the corresponding direction |
+| Desktop window move | Hyper-3+Shift+N/E/U/I; Hyper-3+arrows | OmniWM moves in the corresponding direction; Hyper-3+Left/Right moves the column, Up/Down the window (the Svalboard form: no Shift on the Hyper-3 thumb) |
 | Desktop workspace focus / move | Cmd+1–9 / Cmd+Shift+1–9 | OmniWM switches workspace / sends the window there |
 | Desktop monitor focus | Hyper-3+M | OmniWM focuses the next monitor |
 | New terminal window | Hyper-3+Enter | Hammerspoon opens a Ghostty window, launching Ghostty if needed |
 | Menu-bar icons drawer | Hyper-3+H | OmniWM Hidden Bar drawer; the same icons sit inline in the workspace bar (`menu-icons` widget) because the bar overlays the menu bar |
 
-Alt means macOS Option; Ghostty is configured to send Option as Alt. Desktop
+Alt means macOS Option. Ghostty sends only Left Option as Alt (`macos-option-as-alt = left`); Right Option stays macOS Option for the Svalboard umlaut macros. Desktop
 shortcuts can intercept application bindings (for example Cmd+digits), so check
 global ownership before assigning a chord inside an application. The desktop
 `N/E/U/I` directions match the Colemak NAV positions but have different physical
@@ -83,6 +108,9 @@ reach on QWERTY; retain that tradeoff in planning.
 - Firmware: `~/personal/zmk-config/config/base.keymap` for shared layers and
   behaviors, and `config/hillside_d50.keymap` in that checkout for physical thumb
   and extra-key assignments.
+- Svalboard: the snapshot above and Keybard (the layout is stored on the
+  board). Firmware source for the default keymap and behaviour:
+  `~/personal/svalboard-repos/qmk/keyboards/svalboard/` (`keymaps/sval/keymap.c`).
 - Global remapping and desktop navigation:
   `home/dot_config/private_karabiner/karabiner.json` and
   `home/dot_config/omniwm/settings.toml`; also check relevant macOS/app global

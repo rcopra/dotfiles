@@ -778,11 +778,11 @@ binding = "Unassigned"
 id = "toggleNativeFullscreen"
 
 [[hotkeys]]
-binding = "Control+Option+Command+Left Bracket"
+binding = "Control+Option+Command+Left Arrow"
 id = "moveColumn.left"
 
 [[hotkeys]]
-binding = "Control+Option+Command+Right Bracket"
+binding = "Control+Option+Command+Right Arrow"
 id = "moveColumn.right"
 
 [[hotkeys]]

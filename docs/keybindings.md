@@ -1,8 +1,8 @@
 # Keybinding inventory
 
-Checked 2026-09-10; multiplexer sections updated 2026-10-28 for Rex; Herdr, tmux and Doom Emacs removed 2026-11-30. This reference includes the source cleanup below; deployment
+Checked 2026-09-10; multiplexer sections updated 2026-10-28 for Rex; Herdr, tmux and Doom Emacs removed 2026-11-30; Svalboard added 2026-12-09. This reference includes the source cleanup below; deployment
 status is recorded separately. It covers explicit bindings in this dotfiles repo, the separately
-managed Neovim configuration, and the D50 firmware's cross-application bindings.
+managed Neovim configuration, and the D50 and Svalboard firmware's cross-application bindings.
 Application and plugin defaults are identified separately, not exhaustively
 reproduced. This is not an inventory of every GUI application's preferences.
 
@@ -11,7 +11,8 @@ reproduced. This is not an inventory of every GUI application's preferences.
 | Layer | Configuration | Owns |
 | --- | --- | --- |
 | D50 firmware | `~/personal/zmk-config/docs/d50-map.md`, `draw/hillside_d50.yaml` | Physical positions, layers, combos, emitted chords |
-| Laptop remapping | [Karabiner](../home/dot_config/private_karabiner/karabiner.json) | Caps tap/hold, Option remapping, device exclusions |
+| Svalboard firmware | Keybard (layout stored on the board); default source in `~/personal/svalboard-repos/qmk/keyboards/svalboard/` | Physical positions, layers, macros, emitted chords |
+| Laptop remapping | [Karabiner](../home/dot_config/private_karabiner/karabiner.json) | Built-in keyboard only: Caps tap/hold, Option remapping; ignores the D50 and Svalboard |
 | Desktop | [OmniWM](../home/dot_config/omniwm/settings.toml) | Workspaces, windows, columns, monitors |
 | Application launch | [Hammerspoon](../home/dot_hammerspoon/init.lua) | Launch/focus applications, new application windows |
 | Terminal | [Ghostty](../home/dot_config/ghostty/config) | macOS chords and terminal translation |
@@ -42,7 +43,8 @@ fzf without its own `--bind` options.
 
 ## Notation and physical access
 
-- **Alt** means Option. Ghostty sets `macos-option-as-alt = true`.
+- **Alt** means Option. Ghostty sets `macos-option-as-alt = left`: Left Option
+  is Alt, Right Option stays macOS Option (the Svalboard umlaut macros use it).
 - **H3** means Ctrl+Alt+Cmd. **H4** means Ctrl+Alt+Shift+Cmd.
   OmniWM spells H4 `Hyper`; Hammerspoon's variable `hyper` means H3.
 - **P** means press Ctrl+a, release, then press the following key (Rex has no prefix; the D50 thumb key still emits it).
@@ -52,16 +54,17 @@ fzf without its own `--bind` options.
 - **N/V/X/T** below mean Neovim normal/visual/visual/terminal modes; X excludes
   Select mode. Buffer-specific bindings require the relevant plugin/LSP attachment.
 
-| Input | Laptop QWERTY | D50 Colemak DH |
-| --- | --- | --- |
-| H3 | Hold Caps Lock | Either outer raised key |
-| Escape | Tap Caps Lock | W+F combo |
-| Ctrl+a | Ctrl+a | Dedicated upper thumb on either half |
-| Ctrl/Alt/Cmd/Shift | Physical modifiers | Hold A/R/S/T on left; O/I/E/N on right |
-| Arrows | Physical arrows | Hold outer-left lower thumb for NAV; tap base N/E/U/I positions for left/down/up/right |
-| Modified arrows | Modifier plus arrows | NAV has sticky Ctrl/Alt/Cmd/Shift at base A/R/S/T positions |
-| Digits | Number row | Smart NUM on middle-right lower thumb: hold NUM, tap num-word, double-tap sticky NUM |
-| Function keys | Laptop function row, subject to system Fn settings | Hold middle-left lower thumb for FN |
+| Input | Laptop QWERTY | D50 Colemak DH | Svalboard Colemak DH |
+| --- | --- | --- | --- |
+| H3 | Hold Caps Lock | Either outer raised key | Hold left thumb DoubleDown |
+| Escape | Tap Caps Lock | W+F combo | Left ring West (default keymap) |
+| Ctrl+a | Ctrl+a | Dedicated upper thumb on either half | Left thumb Knuckle (Ctrl) + A |
+| Ctrl/Alt/Cmd/Shift | Physical modifiers | Hold A/R/S/T on left; O/I/E/N on right | Thumbs: left Knuckle Ctrl, right Knuckle Alt, left Nail hold Cmd (tap Tab), left Down Shift |
+| Arrows | Physical arrows | Hold outer-left lower thumb for NAV; tap base N/E/U/I positions for left/down/up/right | Hold right thumb Down or left thumb Pad for NAVNAS; right fingers South: index/middle/ring/pinky = Left/Up/Down/Right |
+| Modified arrows | Modifier plus arrows | NAV has sticky Ctrl/Alt/Cmd/Shift at base A/R/S/T positions | At most one held key per thumb, so two modifiers plus NAVNAS is out of reach |
+| Digits | Number row | Smart NUM on middle-right lower thumb: hold NUM, tap num-word, double-tap sticky NUM | NAVNAS Center keys; shifted symbols on North; 5/6 on the index side keys (inward plain, outward shifted) |
+| Function keys | Laptop function row, subject to system Fn settings | Hold middle-left lower thumb for FN | Hold right thumb DoubleDown for FUNC |
+| ä/ö/ü/ß | German layout when needed | Firmware leader (S+T), then A/O/U/S | Tap left thumb Up, then A/O/U/S; tap twice for Ä/Ö/Ü |
 
 The local firmware source assigns **Cmd+arrow to the arrow key's hold action**
 on NAV (`NAV_LEFT/RIGHT/UP/DOWN` in `config/base.keymap`). Holding the NAV thumb
@@ -78,7 +81,12 @@ meaning on both setups, but D50 adds NAV activation. Letter commands such as
 G for Ghostty or T for tab keep their mnemonic across layouts while moving
 physically. Alt+digits also costs a NUM layer on D50.
 
-Karabiner ignores the ZMK keyboard interface. Hammerspoon's config explains why
+Because Cmd+Alt+arrows and Alt+Shift+arrows need three held thumb keys on the
+Svalboard, Rex and Neovim also accept Alt+N/E/U/I and Alt+Shift+N/E/U/I (one
+or two modifiers on separate thumbs, no NAVNAS).
+
+Karabiner ignores the ZMK keyboard interface and the Svalboard (vendor 12346,
+product 16452), and every rule has a built-in-keyboard condition. Hammerspoon's config explains why
 shared global hotkeys live there: remapping the dongle had disrupted ZMK's
 modifier-morph reports. Karabiner's Option rule uses `lazy`; its description
 alone does not establish that Option symbols are disabled in every macOS app.
@@ -103,7 +111,7 @@ operations. Hammerspoon's six shortcuts are listed afterward.
 | H3+M | Focus next monitor |
 | Ctrl+Cmd+grave | Focus last monitor |
 | H3+F | Toggle fullscreen |
-| H3+[/] | Move column left/right |
+| H3+Left/Right | Move column left/right |
 | Ctrl+Alt+Home/End | Move column to first/last |
 | H3+T | Toggle column tabbed |
 | Ctrl+Alt+1–9 | Focus column 1–9 |
@@ -145,6 +153,8 @@ keybind entries:
 | --- | --- |
 | Alt+Left/Right | Remove Ghostty's bindings so terminal applications (Neovim) receive the keys |
 
+`macos-option-as-alt = left` is set so Right Option still composes text.
+
 Everything else, including Ghostty's own splits and tabs, is its default.
 
 Inherited Ghostty bindings relevant to ownership, verified with
@@ -180,8 +190,9 @@ Added in `init.lua`:
 | Shortcut | Action |
 | --- | --- |
 | Cmd+Alt+arrows | Focus pane; in Neovim, forwards Alt+arrow to smart-splits (smart-splits-backend-rex), which hands back at an edge |
-| Alt+Shift+Left/Right | Previous/next tab |
-| Alt+Shift+Up/Down | Previous/next session |
+| Alt+N/E/U/I | The same pane focus (left/down/up/right); in Neovim, forwards Alt+N/E/U/I |
+| Alt+Shift+Left/Right; Alt+Shift+N/I | Previous/next tab |
+| Alt+Shift+Up/Down; Alt+Shift+U/E | Previous/next session |
 | Alt+Shift+s | Project picker in a floating pane (`rex-sessionizer`) |
 
 Rex defaults in use (not reproduced exhaustively):
@@ -244,6 +255,7 @@ is **not loaded**; the active Gitsigns mappings are in `init.lua`.
 | Esc Esc | T | Exit terminal mode |
 | Ctrl+h/j/k/l | N | Focus Neovim split left/down/up/right |
 | Alt+arrows | N | Split navigation with edge handoff: smart-splits v3 in Rex (Rex sends these for Cmd+Alt+arrows) |
+| Alt+n/e/u/i | N | The same, left/down/up/right (Rex forwards these for Alt+N/E/U/I) |
 | Ctrl+d/u or PageDown/PageUp | N | Half-page down/up and center |
 | Leader cp | N | Copy relative file path |
 | Leader q | N | Diagnostics location list (description calls it quickfix) |
@@ -331,6 +343,17 @@ a second full copy here. Relevant cross-tool emissions beyond H3 and Ctrl+a:
 | Left upper outer thumb | F24; reserved dongle-screen use |
 | Right upper inner thumb | KP_DIVIDE; canonical map says purpose unverified in repo |
 
+Svalboard emissions relevant across tools (Keybard layout; the board stores it,
+so confirm there):
+
+| Physical origin | Emitted input / result |
+| --- | --- |
+| Left thumb DoubleDown | Held Ctrl+Alt+Cmd (H3, `LCAG(KC_NO)`), replacing the default Caps Lock |
+| Left thumb Up | One-shot layer 3; tapped again, one-shot layer 4 |
+| Layer 3 A/O/U/S, layer 4 A/O/U | Macros: hold Right Alt, type hex `00e4/00f6/00fc/00df`, `00c4/00d6/00dc` (needs Unicode Hex Input) |
+| Left thumb Nail | Tap Tab, hold Cmd (`LGUI_T`, permissive hold) |
+| Right ring East held + left index Center | `SV_OUTPUT_STATUS`: types the multi-line status report with Enter between lines (default keymap trap) |
+
 The dotfiles AGENTS snapshot groups F24/KP_DIVIDE as screen keys; the canonical
 D50 map only verifies F24's purpose. Resolve that documentation discrepancy
 before reassigning KP_DIVIDE.
@@ -342,7 +365,7 @@ before reassigning KP_DIVIDE.
 | 1 | NAV C/D emits Ctrl+(Shift+)Tab, which Rex and Ghostty both treat as next/previous tab | Matches the Rex workflow; confirm before changing either side |
 | 1 | Firmware source assigns Cmd+arrow on hold; actual behavior is disputed/unverified | Compare flashed firmware and emitted events before proposing any change |
 | 2 | Cmd+digits is claimed by both OmniWM and Ghostty | Preserve desktop ownership if intentional; make the terminal reference explicitly favor Alt+digits |
-| 2 | Neovim Alt+arrows only maps normal mode | Document normal-mode scope, or deliberately extend mode support |
+| 2 | Neovim Alt+arrows and Alt+n/e/u/i only map normal mode | Document normal-mode scope, or deliberately extend mode support |
 | 3 | Neovim Leader+t group is called Toggle but includes tests | Separate the group naming or prefixes; preserve existing actions until a choice is made |
 | 3 | OmniWM `Hyper` and Hammerspoon `hyper` denote different modifier sets | Use Hyper-3/Hyper-4 consistently in documentation and comments |
 | 3 | Ctrl+f uses an injected shell command; Leader+hu and Leader+q descriptions merit verification | Check actual behavior before changing implementation or labels |

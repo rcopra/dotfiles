@@ -60,10 +60,13 @@ This resolves errors like: `has changed since chezmoi last wrote it` while prese
 See the [keybinding inventory](docs/keybindings.md) for bindings across the
 keyboard, desktop, terminal, shell, and Neovim, plus cleanup decisions.
 
-Keyboard and keybinding work require context from a separate ZMK config repo:
+Keyboard and keybinding work require context from outside this repo:
 
-- `~/personal/zmk-config` — physical keymap and firmware. Read its `AGENTS.md`
-  and `docs/d50-map.md` before proposing keymap changes.
+- `~/personal/zmk-config` — Hillside D50 physical keymap and firmware. Read its
+  `AGENTS.md` and `docs/d50-map.md` before proposing keymap changes.
+- Svalboard — the layout lives on the board and is edited in Keybard; the
+  default keymap source is in `~/personal/svalboard-repos/qmk/keyboards/svalboard/`.
+  The `AGENTS.md` snapshot summarises the current layout.
 
 Trace physical key/layer → emitted chord → interceptor → application action
 before changing either side, and pick a single owner for the change.
