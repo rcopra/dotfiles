@@ -574,19 +574,19 @@ binding = "Unassigned"
 id = "switchWorkspace.previous"
 
 [[hotkeys]]
-binding = "Control+Option+Command+N"
+binding = "Control+Option+Command+H"
 id = "focus.left"
 
 [[hotkeys]]
-binding = "Control+Option+Command+E"
+binding = "Control+Option+Command+J"
 id = "focus.down"
 
 [[hotkeys]]
-binding = "Control+Option+Command+U"
+binding = "Control+Option+Command+K"
 id = "focus.up"
 
 [[hotkeys]]
-binding = "Control+Option+Command+I"
+binding = "Control+Option+Command+L"
 id = "focus.right"
 
 [[hotkeys]]
@@ -686,19 +686,19 @@ binding = "Unassigned"
 id = "moveColumnToWorkspace.8"
 
 [[hotkeys]]
-binding = "Hyper+N"
+binding = "Hyper+H"
 id = "move.left"
 
 [[hotkeys]]
-binding = "Hyper+E"
+binding = "Hyper+J"
 id = "move.down"
 
 [[hotkeys]]
-binding = "Hyper+U"
+binding = "Hyper+K"
 id = "move.up"
 
 [[hotkeys]]
-binding = "Hyper+I"
+binding = "Hyper+L"
 id = "move.right"
 
 [[hotkeys]]
@@ -1162,7 +1162,7 @@ binding = "Unassigned"
 id = "toggleQuakeTerminal"
 
 [[hotkeys]]
-binding = "Control+Option+Command+L"
+binding = "Control+Option+Command+Y"
 id = "toggleWorkspaceLayout"
 
 [[hotkeys]]
@@ -1174,7 +1174,7 @@ binding = "Unassigned"
 id = "toggleSystemStats"
 
 [[hotkeys]]
-binding = "Control+Option+Command+H"
+binding = "Control+Option+Command+I"
 id = "toggleShellWidget.hidden-bar"
 
 [[monitorBarOverrides]]
