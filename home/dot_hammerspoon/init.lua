@@ -47,6 +47,16 @@ hs.hotkey.bind(hyper, "b", function()
 	end
 end)
 
+-- Hyper-C: new Chrome window, or launch Chrome if absent.
+hs.hotkey.bind(hyper, "c", function()
+	local chrome = hs.application.get("com.google.Chrome")
+	if chrome then
+		chrome:selectMenuItem({ "File", "New Window" })
+	else
+		hs.application.launchOrFocusByBundleID("com.google.Chrome")
+	end
+end)
+
 -- Hyper-Return opens a new Ghostty window. Fall back to launching when the menu
 -- item fails too, e.g. while Ghostty quits after its last window closes.
 hs.hotkey.bind(hyper, "return", function()
