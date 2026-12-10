@@ -4,9 +4,8 @@ I regularly switch between these keyboard setups:
 
 - Laptop: built-in keyboard using QWERTY.
 - Docked: Hillside Dactyl50 split keyboard running ZMK with Colemak DH.
-- Docked: Svalboard (QMK, configured in Keybard), on a QWERTY trial since
-  2026-12-09 (previously Colemak DH; the Colemak layout is kept as a Keybard
-  export), otherwise close to the Svalboard default keymap while I learn it.
+- Docked: Svalboard (QMK, configured in Keybard) with Colemak DH, currently
+  close to the Svalboard default keymap while I learn it.
 
 Keyboard ownership rule: programmable keyboards define their own behaviour in
 firmware, identically on any machine. Karabiner only touches the built-in
@@ -83,24 +82,23 @@ workspaces above those. Prefer consistent directional actions across tools.
 | Scope / intent | Current chord | Handler / meaning |
 | --- | --- | --- |
 | Shell text movement | Ctrl+Left/Right | Zsh backward/forward word |
-| Terminal pane / editor split focus | Cmd+Alt+arrows; Alt+H/J/K/L | Rex's default chord; in a Neovim pane Rex forwards Alt+arrow (or Alt+H/J/K/L) and smart-splits hands back at an edge (smart-splits-backend-rex) |
-| Terminal tab focus | Ctrl+Tab / Ctrl+Shift+Tab; Alt+Shift+Left/Right; Alt+Shift+H/L | Rex next/previous tab (default, and an added alias); Cmd+1–9 reaches Rex only with Right Cmd because OmniWM takes Left Cmd+digits |
-| Terminal session focus | Alt+Shift+Up/Down; Alt+Shift+K/J; Cmd+K picker | Rex previous/next session (added) and session switcher (default) |
+| Terminal pane / editor split focus | Cmd+Alt+arrows; Alt+N/E/U/I | Rex's default chord; in a Neovim pane Rex forwards Alt+arrow (or Alt+N/E/U/I) and smart-splits hands back at an edge (smart-splits-backend-rex) |
+| Terminal tab focus | Ctrl+Tab / Ctrl+Shift+Tab; Alt+Shift+Left/Right; Alt+Shift+N/I | Rex next/previous tab (default, and an added alias); Cmd+1–9 reaches Rex only with Right Cmd because OmniWM takes Left Cmd+digits |
+| Terminal session focus | Alt+Shift+Up/Down; Alt+Shift+U/E; Cmd+K picker | Rex previous/next session (added) and session switcher (default) |
 | Project / session picker | Ctrl+f at shell; Alt+Shift+s in Rex | Project picker (`rex-sessionizer`), floating in Rex |
 | Terminal pane resize | Drag dividers | Rex has no default resize chord and none is added |
-| Desktop window focus | Hyper-3+H/J/K/L | OmniWM left/down/up/right; Alt+Tab focuses the previous window |
-| Desktop window move | Hyper-3+Shift+H/J/K/L; Hyper-3+arrows | OmniWM moves in the corresponding direction; Hyper-3+Left/Right moves the column, Up/Down the window (the Svalboard form: no Shift on the Hyper-3 thumb) |
+| Desktop window focus | Hyper-3+N/E/U/I | OmniWM left/down/up/right; Alt+Tab focuses the previous window |
+| Desktop window move | Hyper-3+Shift+N/E/U/I; Hyper-3+arrows | OmniWM moves in the corresponding direction; Hyper-3+Left/Right moves the column, Up/Down the window (the Svalboard form: no Shift on the Hyper-3 thumb) |
 | Desktop workspace focus / move | Cmd+1–9 / Cmd+Shift+1–9 | OmniWM switches workspace / sends the window there |
 | Desktop monitor focus | Hyper-3+M | OmniWM focuses the next monitor |
 | New terminal window | Hyper-3+Enter | Hammerspoon opens a Ghostty window, launching Ghostty if needed |
-| Menu-bar icons drawer | Hyper-3+I | OmniWM Hidden Bar drawer; the same icons sit inline in the workspace bar (`menu-icons` widget) because the bar overlays the menu bar |
+| Menu-bar icons drawer | Hyper-3+H | OmniWM Hidden Bar drawer; the same icons sit inline in the workspace bar (`menu-icons` widget) because the bar overlays the menu bar |
 
 Alt means macOS Option. Ghostty sends only Left Option as Alt (`macos-option-as-alt = left`); Right Option stays macOS Option for the Svalboard umlaut macros. Desktop
 shortcuts can intercept application bindings (for example Cmd+digits), so check
-global ownership before assigning a chord inside an application. Since
-2026-12-09 the letter directions are Vim's `H/J/K/L` (they were Colemak `N/E/U/I`):
-positional on QWERTY (laptop, Svalboard trial), scattered on the D50's Colemak;
-retain that tradeoff in planning. Hyper-3+Y toggles OmniWM's workspace layout.
+global ownership before assigning a chord inside an application. The desktop
+`N/E/U/I` directions match the Colemak NAV positions but have different physical
+reach on QWERTY; retain that tradeoff in planning.
 
 ### Where to verify a proposed change
 
