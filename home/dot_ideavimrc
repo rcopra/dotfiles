@@ -56,6 +56,10 @@ nmap grt <Action>(GotoTypeDeclaration)
 nmap grn <Action>(RenameElement)
 nmap gra <Action>(ShowIntentionActions)
 xmap gra <Action>(ShowIntentionActions)
+" Hover docs on K, as in nvim (press K again inside the popup to pin it).
+" Turn off the mouse-hover popup in Settings → Editor → Code Editing.
+nmap K <Action>(QuickJavaDoc)
+xmap K <Action>(QuickJavaDoc)
 nmap gO <Action>(FileStructurePopup)
 nmap gW <Action>(GotoSymbol)
 
