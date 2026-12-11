@@ -30,9 +30,21 @@ nmap sd <Plug>DSurround
 nmap sr <Plug>CSurround
 xmap sa <Plug>VSurround
 
+" Esc clears search highlighting, as in nvim (then still acts as Esc)
+nnoremap <Esc> :nohlsearch<CR><Esc>
+
 " ── Scrolling: half-page and centre ────────────────────────────────────────
 nnoremap <C-d> <C-d>zz
 nnoremap <C-u> <C-u>zz
+
+" ── Split focus: Alt+N/E/U/I, as in nvim/Rex (left/down/up/right) ─────────
+" Colemak-DH NAV-arrow positions; IdeaVim's own <C-w>h/j/k/l/w stay as they are.
+" macOS Option+N/E/U/I are accent dead keys; if one types an accent instead
+" of moving, IntelliJ isn't passing that chord to IdeaVim.
+nnoremap <A-n> <C-w>h
+nnoremap <A-e> <C-w>j
+nnoremap <A-u> <C-w>k
+nnoremap <A-i> <C-w>l
 
 " ── Search (<leader>s…, Telescope in nvim) ─────────────────────────────────
 nmap <leader>sf <Action>(GotoFile)
@@ -60,6 +72,13 @@ xmap gra <Action>(ShowIntentionActions)
 " Turn off the mouse-hover popup in Settings → Editor → Code Editing.
 nmap K <Action>(QuickJavaDoc)
 xmap K <Action>(QuickJavaDoc)
+" Diagnostics, as nvim 0.11's defaults: ]d / [d next / previous problem,
+" <C-w>d shows the message at the caret (also Cmd+F1). Then gra to fix.
+" If ]d skips warnings, untick "Navigate to errors first" (right-click the
+" inspection widget at the top-right of the editor).
+nmap ]d <Action>(GotoNextError)
+nmap [d <Action>(GotoPreviousError)
+nmap <C-w>d <Action>(ShowErrorDescription)
 nmap gO <Action>(FileStructurePopup)
 nmap gW <Action>(GotoSymbol)
 
@@ -116,6 +135,16 @@ nmap ,tn <Action>(:cursive.testing.actions/run-ns-tests)
 nmap <leader>tn <Action>(:cursive.testing.actions/run-single-test)
 nmap <leader>tf <Action>(:cursive.testing.actions/run-ns-tests)
 nmap <leader>tl <Action>(:cursive.testing.actions/rerun-last-test)
+
+" Jump between a namespace and its tests (also Cmd+Shift+T); if there's no
+" test ns yet, Cursive offers to create one. vim-projectionist's commands:
+" :A here, :AV / :AS in a vertical / horizontal split, :AT (tabs are the
+" default here, so same as :A).
+nmap <leader>ta <Action>(GotoTest)
+command! A action GotoTest
+command! AT action GotoTest
+command! AV vsplit | action GotoTest
+command! AS split | action GotoTest
 
 " ── Clojure: structural editing (nvim-paredit's default keys) ──────────────
 " Same keys as nvim-paredit, so one set of muscle memory serves both editors.
