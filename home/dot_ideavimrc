@@ -90,6 +90,14 @@ nmap <leader>cp <Action>(CopyContentRootPath)
 nmap <Bslash> <Action>(SelectInProjectView)
 nmap <leader>b <Action>(ToggleLineBreakpoint)
 
+" ── Terminal ───────────────────────────────────────────────────────────────
+" <leader>tt / :Term open (or focus) the terminal panel; <leader>tT opens one in
+" the current file's directory. Alt+F12 (IDE default) does the same as
+" <leader>tt from anywhere, and hides the panel when the terminal has focus.
+nmap <leader>tt <Action>(ActivateTerminalToolWindow)
+nmap <leader>tT <Action>(Terminal.OpenInTerminal)
+command! Term action ActivateTerminalToolWindow
+
 " ── Git (gitsigns / fugitive / diffview) ───────────────────────────────────
 nmap ]c <Action>(VcsShowNextChangeMarker)
 nmap [c <Action>(VcsShowPrevChangeMarker)
