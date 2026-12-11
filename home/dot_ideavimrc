@@ -1,0 +1,109 @@
+" IdeaVim config: ports the commonly used Neovim (~/.config/nvim) bindings to
+" IntelliJ + Cursive. Only normal/visual-mode sequences are added here, so the
+" Cursive Cmd-chords (Cmd+Shift+I/P/L/K/J, Cmd+Shift+, …) keep working as-is.
+" Reload after editing: `:source ~/.ideavimrc` (or the IdeaVim status-bar menu).
+" List action IDs with `:actionlist <filter>`, or enable "Track action IDs".
+
+let mapleader = " "
+
+" ── Options (mirroring init.lua) ───────────────────────────────────────────
+set number
+set ignorecase
+set smartcase
+set incsearch
+set hlsearch
+set scrolloff=10
+set clipboard+=unnamedplus
+set clipboard+=ideaput
+" Let IntelliJ join lines smartly (removes comment leaders, etc.)
+set ideajoin
+
+" ── Vim plugin emulation ───────────────────────────────────────────────────
+set highlightedyank
+set commentary
+set surround
+" mini.surround's keys rather than vim-surround's ys/ds/cs, as in nvim
+" (sa{motion}{char}, sd{char}, sr{old}{new}; visual: sa{char}).
+" Like nvim, this gives up vim's `s` (substitute char); use `cl` instead.
+nmap sa <Plug>YSurround
+nmap sd <Plug>DSurround
+nmap sr <Plug>CSurround
+xmap sa <Plug>VSurround
+
+" ── Scrolling: half-page and centre ────────────────────────────────────────
+nnoremap <C-d> <C-d>zz
+nnoremap <C-u> <C-u>zz
+
+" ── Search (<leader>s…, Telescope in nvim) ─────────────────────────────────
+nmap <leader>sf <Action>(GotoFile)
+nmap <leader>sg <Action>(FindInPath)
+nmap <leader>sw <Action>(FindInPath)
+xmap <leader>sw <Action>(FindInPath)
+nmap <leader>ss <Action>(SearchEverywhere)
+nmap <leader>sc <Action>(GotoAction)
+nmap <leader>sk <Action>(GotoAction)
+nmap <leader>sd <Action>(ActivateProblemsViewToolWindow)
+nmap <leader>so <Action>(RecentFiles)
+nmap <leader><leader> <Action>(RecentFiles)
+nmap <leader>/ <Action>(Find)
+nmap <leader>q <Action>(ActivateProblemsViewToolWindow)
+
+" ── LSP-style goto (nvim 0.11 gr* defaults + Telescope pickers) ────────────
+nmap grr <Action>(FindUsages)
+nmap grd <Action>(GotoDeclaration)
+nmap gri <Action>(GotoImplementation)
+nmap grt <Action>(GotoTypeDeclaration)
+nmap grn <Action>(RenameElement)
+nmap gra <Action>(ShowIntentionActions)
+xmap gra <Action>(ShowIntentionActions)
+nmap gO <Action>(FileStructurePopup)
+nmap gW <Action>(GotoSymbol)
+
+" ── Editing / files ────────────────────────────────────────────────────────
+nmap <leader>f <Action>(ReformatCode)
+xmap <leader>f <Action>(ReformatCode)
+nmap <leader>cp <Action>(CopyContentRootPath)
+" neo-tree reveal
+nmap <Bslash> <Action>(SelectInProjectView)
+nmap <leader>b <Action>(ToggleLineBreakpoint)
+
+" ── Git (gitsigns / fugitive / diffview) ───────────────────────────────────
+nmap ]c <Action>(VcsShowNextChangeMarker)
+nmap [c <Action>(VcsShowPrevChangeMarker)
+nmap <leader>hp <Action>(VcsShowCurrentChangeMarker)
+nmap <leader>hr <Action>(Vcs.RollbackChangedLines)
+nmap <leader>gg <Action>(ActivateCommitToolWindow)
+nmap <leader>gb <Action>(Annotate)
+nmap <leader>gf <Action>(Vcs.ShowTabbedFileHistory)
+
+" ── Clojure: REPL (Conjure's <localleader> = , in nvim) ────────────────────
+" IdeaVim has no <localleader>, so these spell out the comma.
+" Cursive's "send form before caret" looks left of the caret, but the normal-
+" mode block cursor sits *on* the closing paren; `a…<Esc>` evaluates from just
+" after it and puts the cursor back, matching Conjure's ,ee.
+nmap ,ee a<Action>(:cursive.repl.actions/run-last-sexp)<Esc>
+nmap ,er <Action>(:cursive.repl.actions/run-top-sexp)
+nmap ,ef <Action>(:cursive.repl.actions/load-file)
+" Integrant reset: the ig-reset REPL command (also Cmd+Shift+,)
+nmap ,ir <Action>(Cursive.Repl.Command.ig-reset)
+
+" Tests in the REPL (nvim: <leader>tn / tf / tl)
+nmap <leader>tn <Action>(:cursive.testing.actions/run-single-test)
+nmap <leader>tf <Action>(:cursive.testing.actions/run-ns-tests)
+nmap <leader>tl <Action>(:cursive.testing.actions/rerun-last-test)
+
+" ── Clojure: structural editing (nvim-paredit's default keys) ──────────────
+" Same keys as nvim-paredit, so one set of muscle memory serves both editors.
+" The Cursive chords (Cmd+Shift+K/J, Cmd+Ctrl+J/K, Cmd+') still work too.
+nmap >) <Action>(:cursive.actions.paredit/slurp-forwards)
+nmap <lt>) <Action>(:cursive.actions.paredit/barf-forwards)
+nmap <lt>( <Action>(:cursive.actions.paredit/slurp-backwards)
+nmap >( <Action>(:cursive.actions.paredit/barf-backwards)
+" Drag the element under the caret past its sibling
+nmap >e <Action>(:cursive.actions.paredit/move-form-down)
+nmap <lt>e <Action>(:cursive.actions.paredit/move-form-up)
+" Raise: replace the parent form with the form at the caret
+nmap ,o <Action>(:cursive.actions.paredit/raise)
+nmap ,O <Action>(:cursive.actions.paredit/raise)
+" Splice: remove the enclosing parens
+nmap ,@ <Action>(:cursive.actions.paredit/splice)
