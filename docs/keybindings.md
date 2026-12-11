@@ -13,7 +13,7 @@ reproduced. This is not an inventory of every GUI application's preferences.
 | D50 firmware | `~/personal/zmk-config/docs/d50-map.md`, `draw/hillside_d50.yaml` | Physical positions, layers, combos, emitted chords |
 | Svalboard firmware | Keybard (layout stored on the board); default source in `~/personal/svalboard-repos/qmk/keyboards/svalboard/` | Physical positions, layers, macros, emitted chords |
 | Laptop remapping | [Karabiner](../home/dot_config/private_karabiner/karabiner.json) | Built-in keyboard only: Caps tap/hold, Option remapping; ignores the D50 and Svalboard |
-| Desktop | [OmniWM](../home/dot_config/omniwm/settings.toml) | Workspaces, windows, columns, monitors |
+| Desktop | [OmniWM](../home/dot_config/omniwm/private_settings.luau) | Workspaces, windows, columns, monitors |
 | Application launch | [Hammerspoon](../home/dot_hammerspoon/init.lua) | Launch/focus applications, new application windows |
 | Terminal | [Ghostty](../home/dot_config/ghostty/config) | macOS chords and terminal translation |
 | Multiplexer | [Rex](../home/dot_config/rex/init.lua) | Projects/sessions, tabs, panes |

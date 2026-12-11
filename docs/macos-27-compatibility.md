@@ -31,7 +31,7 @@ macOS 27 (except for Apple's limited legacy-game support).
 This audit used:
 
 - the applications and command-line tools named in this repository;
-- application rules in `home/dot_config/omniwm/settings.toml`;
+- application rules in `home/dot_config/omniwm/private_settings.luau`;
 - a read-only inventory of `/Applications` and Homebrew;
 - each app bundle's version, minimum OS, and executable architectures;
 - the installed developer-tool and Rosetta package metadata; and

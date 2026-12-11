@@ -113,7 +113,7 @@ reach on QWERTY; retain that tradeoff in planning.
   `~/personal/svalboard-repos/qmk/keyboards/svalboard/` (`keymaps/sval/keymap.c`).
 - Global remapping and desktop navigation:
   `home/dot_config/private_karabiner/karabiner.json` and
-  `home/dot_config/omniwm/settings.toml`; also check relevant macOS/app global
+  `home/dot_config/omniwm/private_settings.luau`; also check relevant macOS/app global
   shortcuts when assessing collisions.
 - Terminal and shell: `home/dot_config/rex/init.lua`, `home/dot_zshrc`, and
   `home/dot_config/ghostty/config` (fallback terminal, no multiplexer). The
