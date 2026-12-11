@@ -22,6 +22,12 @@ set ideajoin
 set highlightedyank
 set commentary
 set surround
+" Vim keys in the Project tree: j/k move, l opens a file or toggles a folder,
+" h closes the folder above and jumps to it, p/P parent/root, s/i open in a
+" vertical/horizontal split, / starts IntelliJ's quick search, q hides the panel.
+let g:NERDTreeMapActivateNode = 'l'
+let g:NERDTreeMapCloseDir = 'h'
+set NERDTree
 " mini.surround's keys rather than vim-surround's ys/ds/cs, as in nvim
 " (sa{motion}{char}, sd{char}, sr{old}{new}; visual: sa{char}).
 " Like nvim, this gives up vim's `s` (substitute char); use `cl` instead.
