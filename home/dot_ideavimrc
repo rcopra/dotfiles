@@ -91,6 +91,27 @@ nmap ,ef <Action>(:cursive.repl.actions/load-file)
 " Integrant reset: the ig-reset REPL command (also Cmd+Shift+,)
 nmap ,ir <Action>(Cursive.Repl.Command.ig-reset)
 
+" Start/connect the REPL (Conjure's ,cf "connect via port file"). Runs the
+" selected run configuration, which in the work projects is the Remote REPL
+" one; Ctrl+R would do the same but IdeaVim keeps it for redo. ,cc picks from
+" all run configurations instead.
+nmap ,cf <Action>(Run)
+nmap ,cc <Action>(ChooseRunConfiguration)
+
+" More Conjure defaults, mapped to their nearest Cursive action
+" ,cd disconnect · ,ei interrupt · ,ve view last exception
+nmap ,cd <Action>(:cursive.repl.actions/stop)
+nmap ,ei <Action>(:cursive.repl.actions/interrupt)
+nmap ,ve <Action>(:cursive.repl.actions/print-exception)
+" Conjure's log buffer ≈ Cursive's REPL output pane: ,ls/,lv open it, ,lr clears
+nmap ,ls <Action>(:cursive.repl.actions/jump-to-output)
+nmap ,lv <Action>(:cursive.repl.actions/jump-to-output)
+nmap ,lr <Action>(:cursive.repl.actions/clear-repl)
+" Tests: ,tc test under cursor, ,tn tests in this ns (Conjure has no ,tl;
+" <leader>tl re-runs the last test, as in nvim's vim-test)
+nmap ,tc <Action>(:cursive.testing.actions/run-single-test)
+nmap ,tn <Action>(:cursive.testing.actions/run-ns-tests)
+
 " Tests in the REPL (nvim: <leader>tn / tf / tl)
 nmap <leader>tn <Action>(:cursive.testing.actions/run-single-test)
 nmap <leader>tf <Action>(:cursive.testing.actions/run-ns-tests)
