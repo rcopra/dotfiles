@@ -1,8 +1,38 @@
+# Login environment: PATH and the variables it needs. Every login shell reads
+# this, including non-interactive ones (`zsh -lc`, `rex new -- cmd`) that skip
+# .zshrc, so PATH lives here rather than in .zshrc. It stays out of .zshenv
+# because macOS's /etc/zprofile (path_helper) runs after .zshenv and would
+# push these entries behind the system ones. Keep entries portable: $HOME, not
+# /Users/<name>, and guard optional tools with a directory check.
+
+typeset -U path PATH
+
 # macOS Homebrew (Apple Silicon) — `brew shellenv` output inlined statically;
 # it costs ~20ms per shell for values that never change. Regenerate with:
 #   /opt/homebrew/bin/brew shellenv
-export HOMEBREW_PREFIX="/opt/homebrew"
-export HOMEBREW_CELLAR="/opt/homebrew/Cellar"
-export HOMEBREW_REPOSITORY="/opt/homebrew"
-export PATH="/opt/homebrew/bin:/opt/homebrew/sbin${PATH+:$PATH}"
-export INFOPATH="/opt/homebrew/share/info:${INFOPATH:-}"
+if [[ -d /opt/homebrew ]]; then
+  export HOMEBREW_PREFIX="/opt/homebrew"
+  export HOMEBREW_CELLAR="/opt/homebrew/Cellar"
+  export HOMEBREW_REPOSITORY="/opt/homebrew"
+  path=(/opt/homebrew/bin /opt/homebrew/sbin $path)
+  export INFOPATH="/opt/homebrew/share/info:${INFOPATH:-}"
+fi
+
+# Local binaries
+path=("$HOME/bin" "$HOME/.local/bin" "$HOME/go/bin" $path)
+
+path+=(/usr/local/sbin)
+
+# Docker Desktop (per-user install symlinks its CLIs here, not /usr/local/bin).
+# Docker Desktop may append its own unguarded copy of this to ~/.zprofile;
+# `chezmoi apply` removes it again.
+[[ -d "$HOME/.docker/bin" ]] && path+=("$HOME/.docker/bin")
+
+# opencode (its installer appends to ~/.zshrc; tracked here so apply keeps it)
+[[ -d "$HOME/.opencode/bin" ]] && path=("$HOME/.opencode/bin" $path)
+
+# brew's node@24 is keg-only, so it needs an explicit entry. It must come
+# before /opt/homebrew/bin: brew's own `node` formula is linked there and stays
+# installed only because mongosh and backlog-md depend on it. This keeps
+# node/npm/npx on 24 LTS.
+[[ -d /opt/homebrew/opt/node@24/bin ]] && path=(/opt/homebrew/opt/node@24/bin $path)
