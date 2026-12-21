@@ -18,10 +18,18 @@ if [[ -d /opt/homebrew ]]; then
   export INFOPATH="/opt/homebrew/share/info:${INFOPATH:-}"
 fi
 
-# Local binaries
-path=("$HOME/bin" "$HOME/.local/bin" "$HOME/go/bin" $path)
+# Local binaries. ~/go/bin appears on the first `go install`.
+local_bins=("$HOME/bin" "$HOME/.local/bin")
+[[ -d "$HOME/go/bin" ]] && local_bins+=("$HOME/go/bin")
+path=($local_bins $path)
+unset local_bins
 
-path+=(/usr/local/sbin)
+# App-bundled CLIs; each folder holds only that one binary. Rex puts its own
+# folder on PATH inside Rex terminals only; Current follows Rex updates.
+rex_bin="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS"
+[[ -d $rex_bin ]] && path+=("$rex_bin")
+unset rex_bin
+[[ -d "/Applications/IntelliJ IDEA.app/Contents/MacOS" ]] && path+=("/Applications/IntelliJ IDEA.app/Contents/MacOS")
 
 # Docker Desktop (per-user install symlinks its CLIs here, not /usr/local/bin).
 # Docker Desktop may append its own unguarded copy of this to ~/.zprofile;

@@ -7,7 +7,7 @@ alias serve='python3 -m http.server 8000'
 
 # Rex sessionizer shortcuts (names retained for muscle memory)
 alias tms="~/bin/rex-sessionizer"
-alias tmd="~/bin/rex-sessionizer ~/.local/share/chezmoi/home"
+alias tmd="~/bin/rex-sessionizer ~/.local/share/chezmoi"
 alias tmw="~/bin/rex-sessionizer ~/work"
 alias tmp="~/bin/rex-sessionizer ~/personal"
 alias tmv="~/bin/rex-sessionizer ~/.config/nvim"
