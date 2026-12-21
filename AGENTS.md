@@ -50,21 +50,29 @@ Snapshot of the local ZMK and Karabiner configuration, checked 2026-09-10:
   includes Shift as well: Ctrl+Alt+Shift+Cmd. Karabiner rules are limited to
   the built-in keyboard, and the D50 and Svalboard devices are ignored.
 
-Svalboard snapshot (default `sval` keymap plus the Keybard changes planned on
-2026-12-09: DoubleDown Hyper-3 and the Up umlaut leader. The layout lives on
-the board, not in a repo, so confirm in Keybard):
+Svalboard snapshot (default `sval` keymap plus the Keybard changes made on
+2026-12-14. The layout lives on the board, not in a repo, so confirm in
+Keybard):
 
 - Every modifier is a thumb key, one per direction, so any chord needing three
   held thumb keys is out of reach. Left thumb: Down Shift, Pad Enter/hold
-  NAVNAS, Nail Tab/hold Cmd, Knuckle Ctrl, DoubleDown Hyper-3
-  (`LCAG(KC_NO)`), Up umlaut leader. Right thumb: Down hold NAVNAS, Pad Space,
-  Nail Backspace, Knuckle Alt (left Alt), DoubleDown hold FUNC, Up unused.
+  NAVNAS, Nail Tab/hold Cmd, Knuckle Ctrl, Up held Hyper-3 (`LCAG(KC_NO)`),
+  DoubleDown one-shot Hyper-3 (`OSM` Ctrl+Alt+GUI). Right thumb: Down hold
+  NAVNAS, Pad Space, Nail Backspace, Knuckle Alt (left Alt), DoubleDown hold
+  FUNC, Up Right Shift (Cmd+Shift+letter = left Nail + right Up + letter).
+- DoubleDown is Down pushed further, so Down fires with it. Left DoubleDown
+  held therefore adds Shift (Hyper-4: OmniWM move); tapped, the one-shot
+  applies plain Hyper-3 to the next key (launchers). Right DoubleDown is safe
+  because layers stack: FUNC sits above NAVNAS.
+- Key overrides (Ctrl+Alt+GUI held, either side, nothing suppressed): the
+  right South keys `H , . /` send `N E I O`, so with Hyper-3 (or Hyper-4)
+  index/middle/ring/pinky South = left/down/up/right.
 - NAVNAS: digits on finger Center keys with shifted symbols on North (5 and 6
   on the index side keys: inward plain, outward shifted); arrows on the right
   fingers' South keys, index/middle/ring/pinky = Left/Up/Down/Right.
-- Umlauts: tap left thumb Up (one-shot layer 3), then A/O/U/S for ä/ö/ü/ß; tap
-  it twice (layer 4) for Ä/Ö/Ü. Keybard macros hold Right Alt and type the hex
-  code, so they need macOS's Unicode Hex Input and Right Option reaching macOS.
+- Umlauts: Keybard macros M0–M6 hold Right Alt and type the hex code (needs
+  macOS's Unicode Hex Input and Right Option reaching macOS). The leader key
+  that reaches them is not placed yet (left Up went to Hyper-3).
 - Default trap: holding right ring East (BOARD_CONFIG) and pressing left index
   Center types the multi-line status report, Enter included.
 
@@ -82,13 +90,13 @@ workspaces above those. Prefer consistent directional actions across tools.
 | Scope / intent | Current chord | Handler / meaning |
 | --- | --- | --- |
 | Shell text movement | Ctrl+Left/Right | Zsh backward/forward word |
-| Terminal pane / editor split focus | Cmd+Alt+arrows; Alt+N/E/U/I | Rex's default chord; in a Neovim pane Rex forwards Alt+arrow (or Alt+N/E/U/I) and smart-splits hands back at an edge (smart-splits-backend-rex) |
-| Terminal tab focus | Ctrl+Tab / Ctrl+Shift+Tab; Alt+Shift+Left/Right; Alt+Shift+N/I | Rex next/previous tab (default, and an added alias); Cmd+1–9 reaches Rex only with Right Cmd because OmniWM takes Left Cmd+digits |
-| Terminal session focus | Alt+Shift+Up/Down; Alt+Shift+U/E; Cmd+K picker | Rex previous/next session (added) and session switcher (default) |
+| Terminal pane / editor split focus | Cmd+Alt+arrows; Alt+N/E/I/O | Rex's default chord; in a Neovim pane Rex forwards Alt+arrow (or Alt+N/E/I/O) and smart-splits hands back at an edge (smart-splits-backend-rex) |
+| Terminal tab focus | Ctrl+Tab / Ctrl+Shift+Tab; Alt+Shift+Left/Right; Alt+Shift+N/O | Rex next/previous tab (default, and an added alias); Cmd+1–9 reaches Rex only with Right Cmd because OmniWM takes Left Cmd+digits |
+| Terminal session focus | Alt+Shift+Up/Down; Alt+Shift+I/E; Cmd+K picker | Rex previous/next session (added) and session switcher (default) |
 | Project / session picker | Ctrl+f at shell; Alt+Shift+s in Rex | Project picker (`rex-sessionizer`), floating in Rex |
 | Terminal pane resize | Drag dividers | Rex has no default resize chord and none is added |
-| Desktop window focus | Hyper-3+N/E/U/I | OmniWM left/down/up/right; Alt+Tab focuses the previous window |
-| Desktop window move | Hyper-3+Shift+N/E/U/I; Hyper-3+arrows | OmniWM moves in the corresponding direction; Hyper-3+Left/Right moves the column, Up/Down the window (the Svalboard form: no Shift on the Hyper-3 thumb) |
+| Desktop window focus | Hyper-3+N/E/I/O | OmniWM left/down/up/right; Alt+Tab focuses the previous window |
+| Desktop window move | Hyper-3+Shift+N/E/I/O; Hyper-3+arrows | OmniWM moves in the corresponding direction; Hyper-3+Left/Right moves the column, Up/Down the window (the Svalboard form: no Shift on the Hyper-3 thumb) |
 | Desktop workspace focus / move | Cmd+1–9 / Cmd+Shift+1–9 | OmniWM switches workspace / sends the window there |
 | Desktop monitor focus | Hyper-3+M | OmniWM focuses the next monitor |
 | New terminal window | Hyper-3+Enter | Hammerspoon opens a Ghostty window, launching Ghostty if needed |
@@ -96,9 +104,11 @@ workspaces above those. Prefer consistent directional actions across tools.
 
 Alt means macOS Option. Ghostty sends only Left Option as Alt (`macos-option-as-alt = left`); Right Option stays macOS Option for the Svalboard umlaut macros. Desktop
 shortcuts can intercept application bindings (for example Cmd+digits), so check
-global ownership before assigning a chord inside an application. The desktop
-`N/E/U/I` directions match the Colemak NAV positions but have different physical
-reach on QWERTY; retain that tradeoff in planning.
+global ownership before assigning a chord inside an application. The desktop,
+Rex, Neovim and IdeaVim directions are `N/E/I/O` (left/down/up/right, the
+Colemak home row like vim's hjkl); the D50's NAV arrows stay on `N/E/U/I`
+positions. These letters are scattered on QWERTY; retain that tradeoff in
+planning.
 
 ### Where to verify a proposed change
 

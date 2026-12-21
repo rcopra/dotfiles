@@ -15,9 +15,9 @@ if ok then
   for _, dir in ipairs({ 'left', 'right', 'up', 'down' }) do
     rex.bind('cmd+alt+' .. dir, 'smart_splits_focus', { direction = dir, key = 'alt+' .. dir })
   end
-  -- Alt+N/E/U/I (Colemak left/down/up/right) does the same with one modifier,
+  -- Alt+N/E/I/O (Colemak home row: left/down/up/right) does the same with one modifier,
   -- for the Svalboard, where Cmd+Alt+arrows needs three thumb keys.
-  for key, dir in pairs({ n = 'left', e = 'down', u = 'up', i = 'right' }) do
+  for key, dir in pairs({ n = 'left', e = 'down', i = 'up', o = 'right' }) do
     rex.bind('alt+' .. key, 'smart_splits_focus', { direction = dir, key = 'alt+' .. key })
   end
 else
@@ -29,10 +29,10 @@ rex.bind('alt+shift+left', 'client.tab.previous')
 rex.bind('alt+shift+right', 'client.tab.next')
 rex.bind('alt+shift+up', 'session.previous')
 rex.bind('alt+shift+down', 'session.next')
--- The same on Alt+Shift+N/E/U/I: N/I tabs, U/E sessions.
+-- The same on Alt+Shift+N/E/I/O: N/O tabs, I/E sessions.
 rex.bind('alt+shift+n', 'client.tab.previous')
-rex.bind('alt+shift+i', 'client.tab.next')
-rex.bind('alt+shift+u', 'session.previous')
+rex.bind('alt+shift+o', 'client.tab.next')
+rex.bind('alt+shift+i', 'session.previous')
 rex.bind('alt+shift+e', 'session.next')
 
 -- Project picker in a floating pane.

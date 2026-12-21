@@ -56,7 +56,7 @@ fzf without its own `--bind` options.
 
 | Input | Laptop QWERTY | D50 Colemak DH | Svalboard Colemak DH |
 | --- | --- | --- | --- |
-| H3 | Hold Caps Lock | Either outer raised key | Hold left thumb DoubleDown |
+| H3 | Hold Caps Lock | Either outer raised key | Hold left thumb Up; tap left DoubleDown for a one-shot |
 | Escape | Tap Caps Lock | W+F combo | Left ring West (default keymap) |
 | Ctrl+a | Ctrl+a | Dedicated upper thumb on either half | Left thumb Knuckle (Ctrl) + A |
 | Ctrl/Alt/Cmd/Shift | Physical modifiers | Hold A/R/S/T on left; O/I/E/N on right | Thumbs: left Knuckle Ctrl, right Knuckle Alt, left Nail hold Cmd (tap Tab), left Down Shift |
@@ -64,7 +64,7 @@ fzf without its own `--bind` options.
 | Modified arrows | Modifier plus arrows | NAV has sticky Ctrl/Alt/Cmd/Shift at base A/R/S/T positions | At most one held key per thumb, so two modifiers plus NAVNAS is out of reach |
 | Digits | Number row | Smart NUM on middle-right lower thumb: hold NUM, tap num-word, double-tap sticky NUM | NAVNAS Center keys; shifted symbols on North; 5/6 on the index side keys (inward plain, outward shifted) |
 | Function keys | Laptop function row, subject to system Fn settings | Hold middle-left lower thumb for FN | Hold right thumb DoubleDown for FUNC |
-| ä/ö/ü/ß | German layout when needed | Firmware leader (S+T), then A/O/U/S | Tap left thumb Up, then A/O/U/S; tap twice for Ä/Ö/Ü |
+| ä/ö/ü/ß | German layout when needed | Firmware leader (S+T), then A/O/U/S | Keybard macros exist; no leader key placed yet |
 
 The local firmware source assigns **Cmd+arrow to the arrow key's hold action**
 on NAV (`NAV_LEFT/RIGHT/UP/DOWN` in `config/base.keymap`). Holding the NAV thumb
@@ -75,14 +75,14 @@ been verified. If an arrow hold emits Cmd while Ctrl+Alt is active, its result
 would match OmniWM's H3+Up/Down window-movement bindings; that is a conditional
 configuration finding, not an observed collision.
 
-N/E/U/I desktop directions preserve Colemak physical positions, not letter
-mnemonics. They are scattered on QWERTY. Arrow bindings retain their directional
+N/E/I/O desktop and pane directions (left/down/up/right) preserve Colemak
+physical positions, not letter mnemonics. They are scattered on QWERTY. Arrow bindings retain their directional
 meaning on both setups, but D50 adds NAV activation. Letter commands such as
 G for Ghostty or T for tab keep their mnemonic across layouts while moving
 physically. Alt+digits also costs a NUM layer on D50.
 
 Because Cmd+Alt+arrows and Alt+Shift+arrows need three held thumb keys on the
-Svalboard, Rex and Neovim also accept Alt+N/E/U/I and Alt+Shift+N/E/U/I (one
+Svalboard, Rex and Neovim also accept Alt+N/E/I/O and Alt+Shift+N/E/I/O (one
 or two modifiers on separate thumbs, no NAVNAS).
 
 Karabiner ignores the ZMK keyboard interface and the Svalboard (vendor 12346,
@@ -102,8 +102,8 @@ operations. Hammerspoon's seven shortcuts are listed afterward.
 | Left Cmd+1–9 | Workspace 1–9 (`switchWorkspace.0`–`.8`) |
 | Cmd+Shift+1–9 | Send window to workspace 1–9 |
 | H3+Tab | Previous workspace / back-and-forth |
-| H3+N/E/U/I | Focus left/down/up/right |
-| H4+N/E/U/I | Move left/down/up/right |
+| H3+N/E/I/O | Focus left/down/up/right |
+| H4+N/E/I/O | Move left/down/up/right |
 | Alt+Tab | Focus previous window |
 | Ctrl+Alt+Shift+Up/Down | Move window to workspace up/down |
 | Ctrl+Alt+Shift+PageUp/PageDown | Move column to workspace up/down |
@@ -127,7 +127,7 @@ operations. Hammerspoon's seven shortcuts are listed afterward.
 | H3+V | Toggle focused window floating |
 | Ctrl+Alt+M | Open menu anywhere |
 | H3+L | Toggle workspace layout |
-| H3+O | Toggle overview |
+| H3+U | Toggle overview |
 
 OmniWM also configures Option mouse move/resize, Option+Shift scrolling, and
 four-finger scrolling. Workspace swiping is disabled. These gestures share
@@ -192,9 +192,9 @@ Added in `init.lua`:
 | Shortcut | Action |
 | --- | --- |
 | Cmd+Alt+arrows | Focus pane; in Neovim, forwards Alt+arrow to smart-splits (smart-splits-backend-rex), which hands back at an edge |
-| Alt+N/E/U/I | The same pane focus (left/down/up/right); in Neovim, forwards Alt+N/E/U/I |
-| Alt+Shift+Left/Right; Alt+Shift+N/I | Previous/next tab |
-| Alt+Shift+Up/Down; Alt+Shift+U/E | Previous/next session |
+| Alt+N/E/I/O | The same pane focus (left/down/up/right); in Neovim, forwards Alt+N/E/I/O |
+| Alt+Shift+Left/Right; Alt+Shift+N/O | Previous/next tab |
+| Alt+Shift+Up/Down; Alt+Shift+I/E | Previous/next session |
 | Alt+Shift+s | Project picker in a floating pane (`rex-sessionizer`) |
 
 Rex defaults in use (not reproduced exhaustively):
@@ -257,7 +257,7 @@ is **not loaded**; the active Gitsigns mappings are in `init.lua`.
 | Esc Esc | T | Exit terminal mode |
 | Ctrl+h/j/k/l | N | Focus Neovim split left/down/up/right |
 | Alt+arrows | N | Split navigation with edge handoff: smart-splits v3 in Rex (Rex sends these for Cmd+Alt+arrows) |
-| Alt+n/e/u/i | N | The same, left/down/up/right (Rex forwards these for Alt+N/E/U/I) |
+| Alt+n/e/i/o | N | The same, left/down/up/right (Rex forwards these for Alt+N/E/I/O) |
 | Ctrl+d/u or PageDown/PageUp | N | Half-page down/up and center |
 | Leader cp | N | Copy relative file path |
 | Leader q | N | Diagnostics location list (description calls it quickfix) |
@@ -350,9 +350,11 @@ so confirm there):
 
 | Physical origin | Emitted input / result |
 | --- | --- |
-| Left thumb DoubleDown | Held Ctrl+Alt+Cmd (H3, `LCAG(KC_NO)`), replacing the default Caps Lock |
-| Left thumb Up | One-shot layer 3; tapped again, one-shot layer 4 |
-| Layer 3 A/O/U/S, layer 4 A/O/U | Macros: hold Right Alt, type hex `00e4/00f6/00fc/00df`, `00c4/00d6/00dc` (needs Unicode Hex Input) |
+| Left thumb Up | Held Ctrl+Alt+Cmd (H3, `LCAG(KC_NO)`) |
+| Left thumb DoubleDown | Tap: one-shot H3 for the next key. Hold: H4, because Down (Shift) fires with it |
+| Right thumb Up | Right Shift |
+| Right South keys `H , . /` with H3 or H4 held | Key overrides send `N E I O`: index/middle/ring/pinky = left/down/up/right |
+| Macros M0–M6 | Hold Right Alt, type hex `00e4/00f6/00fc/00df`, `00c4/00d6/00dc` (needs Unicode Hex Input); no leader key placed yet |
 | Left thumb Nail | Tap Tab, hold Cmd (`LGUI_T`, permissive hold) |
 | Right ring East held + left index Center | `SV_OUTPUT_STATUS`: types the multi-line status report with Enter between lines (default keymap trap) |
 
@@ -367,7 +369,7 @@ before reassigning KP_DIVIDE.
 | 1 | NAV C/D emits Ctrl+(Shift+)Tab, which Rex and Ghostty both treat as next/previous tab | Matches the Rex workflow; confirm before changing either side |
 | 1 | Firmware source assigns Cmd+arrow on hold; actual behavior is disputed/unverified | Compare flashed firmware and emitted events before proposing any change |
 | 2 | Cmd+digits is claimed by both OmniWM and Ghostty | Preserve desktop ownership if intentional; make the terminal reference explicitly favor Alt+digits |
-| 2 | Neovim Alt+arrows and Alt+n/e/u/i only map normal mode | Document normal-mode scope, or deliberately extend mode support |
+| 2 | Neovim Alt+arrows and Alt+n/e/i/o only map normal mode | Document normal-mode scope, or deliberately extend mode support |
 | 3 | Neovim Leader+t group is called Toggle but includes tests | Separate the group naming or prefixes; preserve existing actions until a choice is made |
 | 3 | OmniWM `Hyper` and Hammerspoon `hyper` denote different modifier sets | Use Hyper-3/Hyper-4 consistently in documentation and comments |
 | 3 | Ctrl+f uses an injected shell command; Leader+hu and Leader+q descriptions merit verification | Check actual behavior before changing implementation or labels |

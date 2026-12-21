@@ -43,14 +43,14 @@ nnoremap <Esc> :nohlsearch<CR><Esc>
 nnoremap <C-d> <C-d>zz
 nnoremap <C-u> <C-u>zz
 
-" ── Split focus: Alt+N/E/U/I, as in nvim/Rex (left/down/up/right) ─────────
-" Colemak-DH NAV-arrow positions; IdeaVim's own <C-w>h/j/k/l/w stay as they are.
-" macOS Option+N/E/U/I are accent dead keys; if one types an accent instead
+" ── Split focus: Alt+N/E/I/O, as in nvim/Rex (left/down/up/right) ─────────
+" Colemak home-row positions; IdeaVim's own <C-w>h/j/k/l/w stay as they are.
+" macOS Option+N/E/I/O can be accent dead keys; if one types an accent instead
 " of moving, IntelliJ isn't passing that chord to IdeaVim.
 nnoremap <A-n> <C-w>h
 nnoremap <A-e> <C-w>j
-nnoremap <A-u> <C-w>k
-nnoremap <A-i> <C-w>l
+nnoremap <A-i> <C-w>k
+nnoremap <A-o> <C-w>l
 
 " ── Search (<leader>s…, Telescope in nvim) ─────────────────────────────────
 nmap <leader>sf <Action>(GotoFile)

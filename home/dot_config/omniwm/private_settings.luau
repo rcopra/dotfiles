@@ -59,6 +59,7 @@ local settings: OmniWMSettings = {
             assignToWorkspace = "4",
             bundleId = "com.hnc.Discord",
             id = "AF752D95-8497-4844-BE20-4C93E73BAEF2",
+            initialContainerPrimarySpan = 1,
             minHeight = 300,
             minWidth = 940,
         },
@@ -472,11 +473,11 @@ local settings: OmniWMSettings = {
             id = "focus.down",
         },
         {
-            binding = "Control+Option+Command+U",
+            binding = "Control+Option+Command+I",
             id = "focus.up",
         },
         {
-            binding = "Control+Option+Command+I",
+            binding = "Control+Option+Command+O",
             id = "focus.right",
         },
         {
@@ -584,11 +585,11 @@ local settings: OmniWMSettings = {
             id = "move.down",
         },
         {
-            binding = "Hyper+U",
+            binding = "Hyper+I",
             id = "move.up",
         },
         {
-            binding = "Hyper+I",
+            binding = "Hyper+O",
             id = "move.right",
         },
         {
@@ -1204,7 +1205,7 @@ local settings: OmniWMSettings = {
             id = "toggleWorkspaceLayout",
         },
         {
-            binding = "Control+Option+Command+O",
+            binding = "Control+Option+Command+U",
             id = "toggleOverview",
         },
         {
