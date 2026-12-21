@@ -79,6 +79,7 @@ local settings: OmniWMSettings = {
             assignToWorkspace = "4",
             bundleId = "com.apple.MobileSMS",
             id = "552FB77D-BF0E-4737-90A6-B5BC6986C579",
+            initialContainerPrimarySpan = 1,
             minHeight = 320,
             minWidth = 660,
         },
@@ -86,6 +87,7 @@ local settings: OmniWMSettings = {
             assignToWorkspace = "4",
             bundleId = "com.google.Chrome.app.pommaclcbfghclhalboakcipcmmndhcj",
             id = "F5149E88-F557-40C3-8A8A-A5D7B169BCCA",
+            initialContainerPrimarySpan = 1,
         },
         {
             assignToWorkspace = "5",
