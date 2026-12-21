@@ -1,7 +1,3 @@
-# The following lines were added by Docker Desktop to add commands to your PATH.
-export PATH="$PATH:/Users/rick/.docker/bin"
-# End of Docker Desktop section.
-
 # macOS Homebrew (Apple Silicon) — `brew shellenv` output inlined statically;
 # it costs ~20ms per shell for values that never change. Regenerate with:
 #   /opt/homebrew/bin/brew shellenv
