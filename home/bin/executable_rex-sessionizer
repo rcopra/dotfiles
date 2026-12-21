@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ThePrimeagen-style project picker for Rex: one session per project, named
+# Project picker for Rex: one session per project, named
 # after its directory. Shows the existing session or creates it.
 
 extra_dirs=(
